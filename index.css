@@ -1,0 +1,127 @@
+/* Profile Card Styles */
+
+:root {
+  --bg-color: #f6f2ff;
+  --light-color: #fff;
+  --dark-color: #181817;
+  --primary-color: #4a4e69;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  width: 400px;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 16px;
+  row-gap: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 60%;
+  background-color: var(--light-color);
+  z-index: -1;
+  left: 0;
+  bottom: 0;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  transition: 0.4s;
+}
+
+.card:hover:before {
+  height: 100%;
+  background-color: var(--dark-color);
+}
+
+.card .profile-image {
+  width: 300px;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 18px;
+  filter: grayscale(100%);
+}
+
+.card .profile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card .profile-info .name {
+  font-size: 1.5rem;
+  color: var(--primary-color);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  font-weight: bold;
+  text-align: center;
+  transition: 0.4s;
+}
+
+.card .profile-info .job {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  text-align: center;
+  transition: 0.4s;
+}
+
+.card:hover .profile-info :is(.name, .job) {
+  color: var(--bg-color);
+}
+
+.card .social-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 10px;
+}
+
+.card .social-links a {
+  text-decoration: none;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--dark-color);
+  border-radius: 50%;
+  transition: 0.4s;
+}
+
+.card:hover .social-links a {
+  background-color: var(--bg-color);
+}
+
+.card .social-links a svg {
+  fill: var(--light-color);
+  width: 25px;
+  height: 25px;
+  transition: 0.4s;
+}
+
+.card:hover .social-links a svg {
+  fill: var(--primary-color);
+}
